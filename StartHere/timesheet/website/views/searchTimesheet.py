@@ -8,8 +8,9 @@ def search(request):
     if not searchText is None:
         sqlString = "SELECT id, notes FROM website_timesheet WHERE notes LIKE '%" + searchText + "%'"
         searchTimesheets = Timesheet.objects.filter(notes__contains=searchText)
-        return render(request, 'website/searchTimesheet.html')
+        return render(request, 'website/searchTimesheet.html', {'searchResults': searchTimesheets})
 
     return render(request, 'website/searchTimesheet.html')
+
 
 
